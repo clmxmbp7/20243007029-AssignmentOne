@@ -1,5 +1,6 @@
 package nz.ac.waikato.campuslife;
 
+import android.annotation.SuppressLint;
 import android.os.Bundle;
 import android.widget.ImageView;
 import android.widget.TextView;
@@ -12,6 +13,17 @@ public class DetailActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_detail);
+
+        populateTopic();
+    }
+
+    /**
+     * Uses the shared array index to read the matching image, title and body.
+     * The supplied data stores drawable names, so the image identifier is
+     * resolved once when this screen is created.
+     */
+    @SuppressLint("DiscouragedApi")
+    private void populateTopic() {
 
         String[] imageNames = getResources().getStringArray(R.array.string_array_images);
         String[] titles = getResources().getStringArray(R.array.string_array_titles);

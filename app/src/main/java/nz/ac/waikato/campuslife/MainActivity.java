@@ -18,6 +18,10 @@ public class MainActivity extends AppCompatActivity {
         setContentView(R.layout.activity_main);
     }
 
+    /**
+     * Handles all four topic buttons. Each button supplies its array index in
+     * its XML tag and its display label in its content description.
+     */
     public void onTopicClicked(View view) {
         String topic = view.getContentDescription().toString();
         int topicIndex = Integer.parseInt(String.valueOf(view.getTag()));
